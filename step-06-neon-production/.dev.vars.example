@@ -1,0 +1,15 @@
+# Copy to .dev.vars (git-ignored). Never commit .dev.vars.
+# Make a real secret with: openssl rand -base64 32
+BETTER_AUTH_SECRET=replace-with-a-long-random-string
+
+# Owner role (neondb_owner), for npm run db:migrate and db:seed only.
+# Neon console > your project > branch > Connect, pooling OFF.
+DATABASE_URL=postgresql://neondb_owner:PASSWORD@HOST/neondb?sslmode=require
+DEV_DATABASE_URL=postgresql://neondb_owner:PASSWORD@DEV_HOST/neondb?sslmode=require
+
+# Written by `npm run db:connector`, never by hand:
+# CONNECTOR_PASSWORD is stockroom_app's password (also inside Hyperdrive).
+# LOCAL_HYPERDRIVE_URL is the connector on step-06-dev, for npm run dev only;
+# the deployed Worker gets its connection from Hyperdrive instead.
+CONNECTOR_PASSWORD=
+LOCAL_HYPERDRIVE_URL=
