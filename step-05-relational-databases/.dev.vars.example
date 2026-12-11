@@ -1,0 +1,6 @@
+# Copy to .dev.vars (git-ignored) for `npm run dev`, `npm run db:migrate` and
+# `npm run db:seed`. Never commit .dev.vars.
+# Make a real value with: openssl rand -base64 32
+BETTER_AUTH_SECRET=replace-with-a-long-random-string
+# Neon console > your project > step-05 branch > Connect > connection string
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/neondb?sslmode=require
