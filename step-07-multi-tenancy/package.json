@@ -1,0 +1,51 @@
+{
+  "name": "learn-mcp-step-07",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "deploy": "cf deploy",
+    "typecheck": "cf workers types && tsc",
+    "test": "vitest run",
+    "auth:generate": "auth generate --config auth.cli.ts --output migrations/0001_better_auth.sql",
+    "db:migrate": "node scripts/migrate.ts",
+    "db:seed": "node scripts/seed-org.ts",
+    "db:migrate:dev": "node scripts/migrate.ts --dev",
+    "db:seed:dev": "node scripts/seed-org.ts --dev",
+    "db:connector": "node scripts/connector.ts",
+    "db:migrate:all": "node scripts/migrate-all.ts",
+    "tenant:set-tier": "node scripts/set-tier.ts"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "^1.7.30",
+    "@better-auth/core": "^1.7.30",
+    "@better-auth/mcp": "^1.7.30",
+    "@better-auth/oauth-provider": "^1.7.30",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@neondatabase/serverless": "^1.2.2",
+    "agents": "^0.35.1",
+    "better-auth": "^1.7.30",
+    "better-call": "^1.4.6",
+    "jose": "^6.3.1",
+    "pg": "^8.23.1",
+    "ws": "^8.23.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "@cloudflare/vitest-plugin": "^1.11.1",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2",
+    "auth": "^1.7.30",
+    "cf": "^1.1.0",
+    "embedded-postgres": "^17.12.0-beta.19",
+    "typescript": "^7.0.2",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.0"
+  },
+  "allowScripts": {
+    "@embedded-postgres/linux-x64@17.12.0-beta.19": true
+  }
+}
