@@ -1,0 +1,27 @@
+# Copy to .dev.vars (git-ignored). Never commit .dev.vars.
+# Make a real secret with: openssl rand -base64 32
+BETTER_AUTH_SECRET=replace-with-a-long-random-string
+
+# Owner role (neondb_owner), for the migrate, seed and tier scripts only.
+# Neon console > project > branch > Connect, pooling OFF.
+# Shared tier: the step-11 branch. Dev: the step-11-dev branch.
+DATABASE_URL=postgresql://neondb_owner:PASSWORD@HOST/neondb?sslmode=require
+DEV_DATABASE_URL=postgresql://neondb_owner:PASSWORD@DEV_HOST/neondb?sslmode=require
+# Each dedicated company's own database, named after its Worker binding:
+# HYPERDRIVE_ENTERPRISE -> TENANT_DATABASE_URL_ENTERPRISE.
+TENANT_DATABASE_URL_ENTERPRISE=postgresql://neondb_owner:PASSWORD@ENTERPRISE_HOST/neondb?sslmode=require
+
+# Written by `npm run db:connector` (and `-- --db HYPERDRIVE_ENTERPRISE`),
+# never by hand: the connector role's passwords and its local connection
+# strings for npm run dev. The deployed Worker gets connections from Hyperdrive.
+CONNECTOR_PASSWORD=
+LOCAL_HYPERDRIVE_URL=
+CONNECTOR_PASSWORD_ENTERPRISE=
+LOCAL_HYPERDRIVE_URL_ENTERPRISE=
+
+# For npm run embed and npm run eval:retrieval only (they run on your machine and
+# call Workers AI over its REST API). Named so `cf` doesn't read them: it uses
+# CLOUDFLARE_API_TOKEN, if it finds one, for deploys too. The token needs the
+# "Workers AI: Read" permission and nothing else.
+WORKERS_AI_ACCOUNT_ID=
+WORKERS_AI_API_TOKEN=

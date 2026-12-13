@@ -1,0 +1,17 @@
+{
+  "about": "Twelve fixed questions, six per company: five the policies answer and one they don't. 'expected' is the document and line a good answer cites, or 'abstain'. company a is a shared-tier company, b a dedicated one (data/policies/a and b). Run by npm run eval:retrieval (real model) and by test/retrieval.eval.test.ts (CI, test embedder).",
+  "questions": [
+    { "company": "a", "question": "Can I give a 15% discount to a new customer?", "expected": { "document": "discounts", "line": 5 } },
+    { "company": "a", "question": "How long do customers have to return sealed items?", "expected": { "document": "returns", "line": 3 } },
+    { "company": "a", "question": "What happens when a customer is late paying an invoice?", "expected": { "document": "credit-terms", "line": 5 } },
+    { "company": "a", "question": "Do we refund opened items?", "expected": { "document": "returns", "line": 4 } },
+    { "company": "a", "question": "Do customers get a discount for paying early?", "expected": { "document": "credit-terms", "line": 7 } },
+    { "company": "a", "question": "What is the dress code for the shop floor?", "expected": "abstain" },
+    { "company": "b", "question": "What is the most discount a salesperson can offer?", "expected": { "document": "discounts", "line": 3 } },
+    { "company": "b", "question": "Can a new customer get a discount on the first order?", "expected": { "document": "discounts", "line": 6 } },
+    { "company": "b", "question": "How many days does a customer get to pay an invoice?", "expected": { "document": "credit-terms", "line": 4 } },
+    { "company": "b", "question": "What if a customer pays late twice in a year?", "expected": { "document": "credit-terms", "line": 8 } },
+    { "company": "b", "question": "How long can an unopened item be returned?", "expected": { "document": "returns", "line": 3 } },
+    { "company": "b", "question": "Which couriers do we use for export shipments?", "expected": "abstain" }
+  ]
+}
