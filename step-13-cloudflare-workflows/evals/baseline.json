@@ -1,0 +1,5 @@
+{
+  "about": "The numbers CI must not drop below, with the test embedder at its threshold (src/ai.ts). Raise them when a change improves retrieval; never lower them to make a build pass.",
+  "found": 10,
+  "abstained": 2
+}
