@@ -1,0 +1,38 @@
+# Step 17: run the checks on every push and pull request that touches this step.
+# GitHub only runs workflows found in the repository root's .github/workflows
+# folder, so copy this file there (or into your own fork's root) to turn it on.
+name: step-17-ci
+
+on:
+  push:
+    paths: ["step-17-testing-and-observability/**"]
+  pull_request:
+    paths: ["step-17-testing-and-observability/**"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: step-17-testing-and-observability
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: step-17-testing-and-observability/package-lock.json
+      # pgvector so the search tests run instead of being skipped.
+      - run: sudo apt-get update && sudo apt-get install -y postgresql postgresql-16-pgvector
+      - run: npm ci
+      - run: npm run build:widgets
+      # Any of these failing fails the push. No secrets are used or needed.
+      - run: npm run typecheck
+      - run: npm run check:arch
+      - run: npm test
+      - run: npm run evals
