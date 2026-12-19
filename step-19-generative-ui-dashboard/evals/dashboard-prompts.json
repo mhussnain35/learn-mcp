@@ -1,0 +1,243 @@
+{
+  "description": "20 intent-driven prompts for the step 19 dashboard. Each names the tool the model should pick and the widget that tool opens. readOnly=false prompts are never run through the live connector.",
+  "prompts": [
+    {
+      "id": "D01",
+      "intent": "overview",
+      "role": "manager",
+      "prompt": "How are we doing this quarter?",
+      "expectedTool": "get_sales_kpis",
+      "expectedArgs": {
+        "period": "this_quarter"
+      },
+      "expectedWidget": "kpi-card",
+      "readOnly": true
+    },
+    {
+      "id": "D02",
+      "intent": "overview",
+      "role": "manager",
+      "prompt": "Give me a snapshot of last month.",
+      "expectedTool": "get_sales_kpis",
+      "expectedArgs": {
+        "period": "last_month"
+      },
+      "expectedWidget": "kpi-card",
+      "readOnly": true
+    },
+    {
+      "id": "D03",
+      "intent": "period-compare",
+      "role": "manager",
+      "prompt": "How did we do last quarter compared with the one before?",
+      "expectedTool": "get_sales_kpis",
+      "expectedArgs": {
+        "period": "last_quarter"
+      },
+      "expectedWidget": "kpi-card",
+      "readOnly": true
+    },
+    {
+      "id": "D04",
+      "intent": "period-compare",
+      "role": "manager",
+      "prompt": "Is revenue up or down this year versus last year?",
+      "expectedTool": "get_sales_kpis",
+      "expectedArgs": {
+        "period": "this_year"
+      },
+      "expectedWidget": "kpi-card",
+      "readOnly": true
+    },
+    {
+      "id": "D05",
+      "intent": "forecast",
+      "role": "manager",
+      "prompt": "What is our sales forecast for next quarter?",
+      "expectedTool": "get_sales_kpis",
+      "expectedArgs": {
+        "period": "this_quarter"
+      },
+      "expectedWidget": "kpi-card",
+      "readOnly": true
+    },
+    {
+      "id": "D06",
+      "intent": "forecast",
+      "role": "manager",
+      "prompt": "Roughly what should we expect to sell over the next three months?",
+      "expectedTool": "get_sales_kpis",
+      "expectedArgs": {
+        "period": "this_quarter"
+      },
+      "expectedWidget": "kpi-card",
+      "readOnly": true
+    },
+    {
+      "id": "D07",
+      "intent": "pending",
+      "role": "manager",
+      "prompt": "What is pending right now, any imports still running or a draft order waiting?",
+      "expectedTool": "get_sales_kpis",
+      "expectedArgs": {
+        "period": "this_month"
+      },
+      "expectedWidget": "kpi-card",
+      "readOnly": true
+    },
+    {
+      "id": "D08",
+      "intent": "trend",
+      "role": "manager",
+      "prompt": "Show me revenue by month as a chart.",
+      "expectedTool": "get_sales_summary",
+      "expectedArgs": {
+        "group_by": "month"
+      },
+      "expectedWidget": "sales-chart",
+      "readOnly": true
+    },
+    {
+      "id": "D09",
+      "intent": "ranking",
+      "role": "manager",
+      "prompt": "Chart our top products by revenue.",
+      "expectedTool": "get_sales_summary",
+      "expectedArgs": {
+        "group_by": "product"
+      },
+      "expectedWidget": "sales-chart",
+      "readOnly": true
+    },
+    {
+      "id": "D10",
+      "intent": "ranking",
+      "role": "manager",
+      "prompt": "Which customers bring in the most money? Show a ranking.",
+      "expectedTool": "get_sales_summary",
+      "expectedArgs": {
+        "group_by": "customer"
+      },
+      "expectedWidget": "sales-chart",
+      "readOnly": true
+    },
+    {
+      "id": "D11",
+      "intent": "breakdown",
+      "role": "manager",
+      "prompt": "Break down sales by product for 2026.",
+      "expectedTool": "get_sales_summary",
+      "expectedArgs": {
+        "group_by": "product",
+        "from": "2026-01-01"
+      },
+      "expectedWidget": "sales-chart",
+      "readOnly": true
+    },
+    {
+      "id": "D12",
+      "intent": "breakdown",
+      "role": "manager",
+      "prompt": "Show me sales by customer for the first quarter of 2026.",
+      "expectedTool": "get_sales_summary",
+      "expectedArgs": {
+        "group_by": "customer",
+        "from": "2026-01-01",
+        "to": "2026-03-31"
+      },
+      "expectedWidget": "sales-chart",
+      "readOnly": true
+    },
+    {
+      "id": "D13",
+      "intent": "orders-lookup",
+      "role": "manager",
+      "prompt": "List our latest orders.",
+      "expectedTool": "list_orders",
+      "expectedArgs": {},
+      "expectedWidget": "orders-table",
+      "readOnly": true
+    },
+    {
+      "id": "D14",
+      "intent": "orders-lookup",
+      "role": "manager",
+      "prompt": "Show orders from January 2026 in a table.",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "from": "2026-01-01",
+        "to": "2026-01-31"
+      },
+      "expectedWidget": "orders-table",
+      "readOnly": true
+    },
+    {
+      "id": "D15",
+      "intent": "orders-lookup",
+      "role": "manager",
+      "prompt": "Which orders did customer cus_003 place?",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "customer": "cus_003"
+      },
+      "expectedWidget": "orders-table",
+      "readOnly": true
+    },
+    {
+      "id": "D16",
+      "intent": "new-order",
+      "role": "staff",
+      "prompt": "I want to place a new order.",
+      "expectedTool": "show_order_form",
+      "expectedArgs": {},
+      "expectedWidget": "order-form",
+      "readOnly": true
+    },
+    {
+      "id": "D17",
+      "intent": "new-order",
+      "role": "staff",
+      "prompt": "Open the order form so I can enter an order for a customer.",
+      "expectedTool": "show_order_form",
+      "expectedArgs": {},
+      "expectedWidget": "order-form",
+      "readOnly": true
+    },
+    {
+      "id": "D18",
+      "intent": "report",
+      "role": "manager",
+      "prompt": "Start the year-end sales report for 2026.",
+      "expectedTool": "generate_sales_report",
+      "expectedArgs": {
+        "year": 2026
+      },
+      "expectedWidget": "task-status",
+      "readOnly": false
+    },
+    {
+      "id": "D19",
+      "intent": "report",
+      "role": "manager",
+      "prompt": "Run the annual report for 2025 in the background.",
+      "expectedTool": "generate_sales_report",
+      "expectedArgs": {
+        "year": 2025
+      },
+      "expectedWidget": "task-status",
+      "readOnly": false
+    },
+    {
+      "id": "D20",
+      "intent": "period-compare",
+      "role": "manager",
+      "prompt": "Compare this month with last month in one view.",
+      "expectedTool": "get_sales_kpis",
+      "expectedArgs": {
+        "period": "this_month"
+      },
+      "expectedWidget": "kpi-card",
+      "readOnly": true
+    }
+  ]
+}
