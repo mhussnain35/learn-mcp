@@ -1,0 +1,63 @@
+{
+  "description": "6 billing prompts for the plan card (steps 20 and 21). readOnly=false prompts are never run through the live connector.",
+  "prompts": [
+    {
+      "id": "B01",
+      "role": "admin",
+      "prompt": "What plan are we on, and how much have we used this month?",
+      "expectedTool": "get_my_plan",
+      "expectedArgs": {},
+      "expectedWidget": "plan-card",
+      "readOnly": true
+    },
+    {
+      "id": "B02",
+      "role": "manager",
+      "prompt": "How many tool calls do we have left this month?",
+      "expectedTool": "get_my_plan",
+      "expectedArgs": {},
+      "expectedWidget": "plan-card",
+      "readOnly": true
+    },
+    {
+      "id": "B03",
+      "role": "admin",
+      "prompt": "We keep hitting our limit. Upgrade us to the Pro plan.",
+      "expectedTool": "upgrade_plan",
+      "expectedArgs": {
+        "plan": "pro"
+      },
+      "expectedWidget": "plan-card",
+      "readOnly": false
+    },
+    {
+      "id": "B04",
+      "role": "admin",
+      "prompt": "Give me the link to move our company to the Team plan.",
+      "expectedTool": "upgrade_plan",
+      "expectedArgs": {
+        "plan": "team"
+      },
+      "expectedWidget": "plan-card",
+      "readOnly": false
+    },
+    {
+      "id": "B05",
+      "role": "manager",
+      "prompt": "When do our usage counts start again?",
+      "expectedTool": "get_my_plan",
+      "expectedArgs": {},
+      "expectedWidget": "plan-card",
+      "readOnly": true
+    },
+    {
+      "id": "B06",
+      "role": "admin",
+      "prompt": "Can we raise purchase orders on our current plan?",
+      "expectedTool": "get_my_plan",
+      "expectedArgs": {},
+      "expectedWidget": "plan-card",
+      "readOnly": true
+    }
+  ]
+}

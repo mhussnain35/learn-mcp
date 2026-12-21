@@ -1,0 +1,261 @@
+{
+  "description": "25 realistic prompts from a stockroom worker (staff) and a manager, each with the tool, key arguments and screen we expect. readOnly=false prompts change data and are never run through the live connector.",
+  "prompts": [
+    {
+      "id": "E01",
+      "role": "staff",
+      "prompt": "What shipping boxes do we have in stock?",
+      "expectedTool": "list_stock",
+      "expectedArgs": {
+        "search": "box"
+      },
+      "expectedWidget": "stock-table",
+      "readOnly": true
+    },
+    {
+      "id": "E02",
+      "role": "staff",
+      "prompt": "What is running low right now?",
+      "expectedTool": "list_stock",
+      "expectedArgs": {
+        "low_only": true
+      },
+      "expectedWidget": "stock-table",
+      "readOnly": true
+    },
+    {
+      "id": "E03",
+      "role": "staff",
+      "prompt": "Do we have any cordless drills?",
+      "expectedTool": "list_stock",
+      "expectedArgs": {
+        "search": "drill"
+      },
+      "expectedWidget": "stock-table",
+      "readOnly": true
+    },
+    {
+      "id": "E04",
+      "role": "staff",
+      "prompt": "Which items are completely out of stock?",
+      "expectedTool": "list_stock",
+      "expectedArgs": {
+        "low_only": true
+      },
+      "expectedWidget": "stock-table",
+      "readOnly": true
+    },
+    {
+      "id": "E05",
+      "role": "manager",
+      "prompt": "Show me the stock of work gloves.",
+      "expectedTool": "list_stock",
+      "expectedArgs": {
+        "search": "gloves"
+      },
+      "expectedWidget": "stock-table",
+      "readOnly": true
+    },
+    {
+      "id": "E06",
+      "role": "manager",
+      "prompt": "How are we doing overall?",
+      "expectedTool": "get_inventory_kpis",
+      "expectedArgs": {},
+      "expectedWidget": "kpi-card",
+      "readOnly": true
+    },
+    {
+      "id": "E07",
+      "role": "manager",
+      "prompt": "What is our stock worth?",
+      "expectedTool": "get_inventory_kpis",
+      "expectedArgs": {},
+      "expectedWidget": "kpi-card",
+      "readOnly": true
+    },
+    {
+      "id": "E08",
+      "role": "manager",
+      "prompt": "What needs my attention today?",
+      "expectedTool": "get_inventory_kpis",
+      "expectedArgs": {},
+      "expectedWidget": "kpi-card",
+      "readOnly": true
+    },
+    {
+      "id": "E09",
+      "role": "staff",
+      "prompt": "Who supplies our packing tape and how long does delivery take?",
+      "expectedTool": "list_suppliers",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E10",
+      "role": "manager",
+      "prompt": "What are the payment terms with Faisalabad Textiles?",
+      "expectedTool": "list_suppliers",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E11",
+      "role": "staff",
+      "prompt": "I need to reorder what is low.",
+      "expectedTool": "show_reorder_form",
+      "expectedArgs": {},
+      "expectedWidget": "reorder-form",
+      "readOnly": true
+    },
+    {
+      "id": "E12",
+      "role": "manager",
+      "prompt": "Help me restock the items that are out.",
+      "expectedTool": "show_reorder_form",
+      "expectedArgs": {},
+      "expectedWidget": "reorder-form",
+      "readOnly": true
+    },
+    {
+      "id": "E13",
+      "role": "manager",
+      "prompt": "Order 200 medium shipping boxes (itm_002) from sup_001.",
+      "expectedTool": "create_purchase_order",
+      "expectedArgs": {
+        "supplier_id": "sup_001"
+      },
+      "expectedWidget": "po-card",
+      "readOnly": false
+    },
+    {
+      "id": "E14",
+      "role": "staff",
+      "prompt": "Raise a purchase order for 10 cordless drills, item itm_005 from supplier sup_002.",
+      "expectedTool": "create_purchase_order",
+      "expectedArgs": {
+        "supplier_id": "sup_002"
+      },
+      "expectedWidget": "po-card",
+      "readOnly": false
+    },
+    {
+      "id": "E15",
+      "role": "staff",
+      "prompt": "Start a draft order and add 50 rolls of packing tape, itm_004.",
+      "expectedTool": "add_to_po_draft",
+      "expectedArgs": {
+        "item_id": "itm_004",
+        "quantity": 50
+      },
+      "expectedWidget": null,
+      "readOnly": false
+    },
+    {
+      "id": "E16",
+      "role": "staff",
+      "prompt": "What is in my draft order?",
+      "expectedTool": "view_po_draft",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E17",
+      "role": "staff",
+      "prompt": "Save my draft as a purchase order.",
+      "expectedTool": "submit_po_draft",
+      "expectedArgs": {},
+      "expectedWidget": "po-card",
+      "readOnly": false
+    },
+    {
+      "id": "E18",
+      "role": "staff",
+      "prompt": "Throw away my draft order.",
+      "expectedTool": "clear_po_draft",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": false
+    },
+    {
+      "id": "E19",
+      "role": "manager",
+      "prompt": "Which purchase orders are waiting for my approval?",
+      "expectedTool": "list_purchase_orders",
+      "expectedArgs": {
+        "status": "pending_approval"
+      },
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E20",
+      "role": "manager",
+      "prompt": "Show me purchase order PO-2026-1A2B3C4D.",
+      "expectedTool": "get_purchase_order",
+      "expectedArgs": {
+        "po_id": "PO-2026-1A2B3C4D"
+      },
+      "expectedWidget": "po-card",
+      "readOnly": true
+    },
+    {
+      "id": "E21",
+      "role": "manager",
+      "prompt": "Approve purchase order PO-2026-1A2B3C4D.",
+      "expectedTool": "approve_purchase_order",
+      "expectedArgs": {
+        "po_id": "PO-2026-1A2B3C4D"
+      },
+      "expectedWidget": "po-card",
+      "readOnly": false
+    },
+    {
+      "id": "E22",
+      "role": "staff",
+      "prompt": "The goods for PO-2026-1A2B3C4D arrived. Put them into stock.",
+      "expectedTool": "receive_purchase_order",
+      "expectedArgs": {
+        "po_id": "PO-2026-1A2B3C4D"
+      },
+      "expectedWidget": "po-card",
+      "readOnly": false
+    },
+    {
+      "id": "E23",
+      "role": "manager",
+      "prompt": "Cancel purchase order PO-2026-1A2B3C4D, the supplier closed down.",
+      "expectedTool": "cancel_purchase_order",
+      "expectedArgs": {
+        "po_id": "PO-2026-1A2B3C4D"
+      },
+      "expectedWidget": "po-card",
+      "readOnly": false
+    },
+    {
+      "id": "E24",
+      "role": "staff",
+      "prompt": "We sold 3 cordless drills today, item itm_005.",
+      "expectedTool": "record_stock_movement",
+      "expectedArgs": {
+        "item_id": "itm_005",
+        "reason": "sale",
+        "quantity_change": -3
+      },
+      "expectedWidget": null,
+      "readOnly": false
+    },
+    {
+      "id": "E25",
+      "role": "manager",
+      "prompt": "Which plan are we on, and how many purchase orders can we still raise this month?",
+      "expectedTool": "get_my_plan",
+      "expectedArgs": {},
+      "expectedWidget": "plan-card",
+      "readOnly": true
+    }
+  ]
+}
