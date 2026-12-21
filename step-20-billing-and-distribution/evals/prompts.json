@@ -1,0 +1,313 @@
+{
+  "description": "30 realistic prompts from a sales manager and staff, each with the tool, key arguments and widget we expect. readOnly=false prompts are never run through the live MCP connector.",
+  "prompts": [
+    {
+      "id": "E01",
+      "role": "manager",
+      "prompt": "Show me a chart of our revenue by month for 2026.",
+      "expectedTool": "get_sales_summary",
+      "expectedArgs": {
+        "group_by": "month"
+      },
+      "expectedWidget": "sales-chart",
+      "readOnly": true
+    },
+    {
+      "id": "E02",
+      "role": "manager",
+      "prompt": "Which products bring in the most revenue?",
+      "expectedTool": "answer_business_question",
+      "expectedArgs": {
+        "question": "top_products"
+      },
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E03",
+      "role": "manager",
+      "prompt": "Who are our top five customers by spend?",
+      "expectedTool": "answer_business_question",
+      "expectedArgs": {
+        "question": "top_customers"
+      },
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E04",
+      "role": "manager",
+      "prompt": "Which customers haven't ordered in a while?",
+      "expectedTool": "answer_business_question",
+      "expectedArgs": {
+        "question": "inactive_customers"
+      },
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E05",
+      "role": "manager",
+      "prompt": "What is our average order value this year?",
+      "expectedTool": "answer_business_question",
+      "expectedArgs": {
+        "question": "average_order_value"
+      },
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E06",
+      "role": "staff",
+      "prompt": "Show me the 20 most recent orders.",
+      "expectedTool": "list_orders",
+      "expectedArgs": {},
+      "expectedWidget": "orders-table",
+      "readOnly": true
+    },
+    {
+      "id": "E07",
+      "role": "staff",
+      "prompt": "List the orders for cus_003 in March 2026.",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "customer": "cus_003",
+        "from": "2026-03-01",
+        "to": "2026-03-31"
+      },
+      "expectedWidget": "orders-table",
+      "readOnly": true
+    },
+    {
+      "id": "E08",
+      "role": "staff",
+      "prompt": "What is our returns policy for damaged goods?",
+      "expectedTool": "search_sales_policy",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E09",
+      "role": "staff",
+      "prompt": "How is our sales database organized? Which tables do we have?",
+      "expectedTool": "describe_schema",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E10",
+      "role": "staff",
+      "prompt": "Find me a product that works for frying.",
+      "expectedTool": "find_products",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E11",
+      "role": "manager",
+      "prompt": "What is our large-order threshold?",
+      "expectedTool": "get_company_settings",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E12",
+      "role": "manager",
+      "prompt": "Raise the large-order threshold to 150000.",
+      "expectedTool": "update_company_settings",
+      "expectedArgs": {
+        "sales_threshold": 150000
+      },
+      "expectedWidget": null,
+      "readOnly": false
+    },
+    {
+      "id": "E13",
+      "role": "manager",
+      "prompt": "Who is in our company and what are their roles?",
+      "expectedTool": "list_company_members",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E14",
+      "role": "manager",
+      "prompt": "Invite sara@example.com to our company as a member.",
+      "expectedTool": "invite_member",
+      "expectedArgs": {
+        "email": "sara@example.com",
+        "role": "member"
+      },
+      "expectedWidget": null,
+      "readOnly": false
+    },
+    {
+      "id": "E15",
+      "role": "manager",
+      "prompt": "Remove sam@example.com from our company.",
+      "expectedTool": "remove_member",
+      "expectedArgs": {
+        "email": "sam@example.com"
+      },
+      "expectedWidget": null,
+      "readOnly": false
+    },
+    {
+      "id": "E16",
+      "role": "manager",
+      "prompt": "Run a sales report covering 2024 to 2026 in the background and show me its progress.",
+      "expectedTool": "generate_sales_report",
+      "expectedArgs": {
+        "year": 2026,
+        "years": 3
+      },
+      "expectedWidget": "task-status",
+      "readOnly": false
+    },
+    {
+      "id": "E17",
+      "role": "manager",
+      "prompt": "Start the 2026 year-end sales report.",
+      "expectedTool": "start_sales_report",
+      "expectedArgs": {
+        "year": 2026
+      },
+      "expectedWidget": null,
+      "readOnly": false
+    },
+    {
+      "id": "E18",
+      "role": "manager",
+      "prompt": "How is report rep_1a2b3c4d5e6f going?",
+      "expectedTool": "get_report_status",
+      "expectedArgs": {
+        "run_id": "rep_1a2b3c4d5e6f"
+      },
+      "expectedWidget": "task-status",
+      "readOnly": true
+    },
+    {
+      "id": "E19",
+      "role": "manager",
+      "prompt": "Approve the finished draft report rep_1a2b3c4d5e6f so it is published.",
+      "expectedTool": "approve_report",
+      "expectedArgs": {
+        "run_id": "rep_1a2b3c4d5e6f"
+      },
+      "expectedWidget": null,
+      "readOnly": false
+    },
+    {
+      "id": "E20",
+      "role": "manager",
+      "prompt": "Import these past orders from this CSV: customerId,productId,quantity,orderDate then cus_001,prd_001,2,2026-01-05",
+      "expectedTool": "bulk_import_orders",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": false
+    },
+    {
+      "id": "E21",
+      "role": "manager",
+      "prompt": "How is my order import imp_1a2b3c4d5e6f getting on?",
+      "expectedTool": "get_import_status",
+      "expectedArgs": {
+        "import_id": "imp_1a2b3c4d5e6f"
+      },
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E22",
+      "role": "staff",
+      "prompt": "I want to place an order. Open the order form.",
+      "expectedTool": "show_order_form",
+      "expectedArgs": {},
+      "expectedWidget": "order-form",
+      "readOnly": true
+    },
+    {
+      "id": "E23",
+      "role": "staff",
+      "prompt": "Create an order for cus_003: 5 units of prd_004.",
+      "expectedTool": "create_order",
+      "expectedArgs": {
+        "customer_id": "cus_003"
+      },
+      "expectedWidget": null,
+      "readOnly": false
+    },
+    {
+      "id": "E24",
+      "role": "staff",
+      "prompt": "Add 3 units of prd_007 to my draft order for cus_005.",
+      "expectedTool": "add_to_draft",
+      "expectedArgs": {
+        "product_id": "prd_007",
+        "quantity": 3,
+        "customer_id": "cus_005"
+      },
+      "expectedWidget": null,
+      "readOnly": false
+    },
+    {
+      "id": "E25",
+      "role": "staff",
+      "prompt": "What is in my draft order right now?",
+      "expectedTool": "view_draft",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E26",
+      "role": "staff",
+      "prompt": "The draft looks right. Save it as an order.",
+      "expectedTool": "submit_draft",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": false
+    },
+    {
+      "id": "E27",
+      "role": "manager",
+      "prompt": "Tell me whenever a new order is created.",
+      "expectedTool": "subscribe_events",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": false
+    },
+    {
+      "id": "E28",
+      "role": "manager",
+      "prompt": "Have there been any new orders or big sales lately?",
+      "expectedTool": "list_recent_events",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E29",
+      "role": "manager",
+      "prompt": "Who made changes in our company this week, and what did they call?",
+      "expectedTool": "list_audit_logs",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": true
+    },
+    {
+      "id": "E30",
+      "role": "manager",
+      "prompt": "Why did the old spreadsheet give wrong customer totals?",
+      "expectedTool": "compare_designs",
+      "expectedArgs": {},
+      "expectedWidget": null,
+      "readOnly": true
+    }
+  ]
+}
